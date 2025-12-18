@@ -1,0 +1,183 @@
+openapi: 3.0.1
+info:
+  title: Catalog Service API
+  version: v1
+servers:
+  - url: http://localhost:8082
+    description: Generated server url
+
+paths:
+
+  /api/categories:
+    post:
+      tags:
+        - category-controller
+      operationId: createCategory
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CategoryDto"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CategoryDto"
+
+  /api/products:
+    post:
+      tags:
+        - product-controller
+      operationId: createProduct
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductDto"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductDto"
+
+  /api/products/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int32
+
+    put:
+      tags:
+        - product-controller
+      operationId: updateProduct
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProductDto"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductDto"
+    delete:
+      tags:
+        - product-controller
+      operationId: deleteProduct
+      responses:
+        "204":
+          description: Deleted successfully
+  /api/products/search:
+    get:
+      tags:
+        - product-controller
+      operationId: searchProduct
+      parameters:
+        - name: priceFrom
+          in: query
+          schema:
+            type: number
+            format: double
+
+        - name: priceTo
+          in: query
+          schema:
+            type: number
+            format: double
+        - name: page
+          in: query
+          schema:
+            type: integer
+
+        - name: size
+          in: query
+          schema:
+            type: integer
+
+        - name: sort
+          in: query
+          schema:
+            type: string
+
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ProductDto"
+
+  /api/products/{id}/price-history:
+    get:
+      tags:
+        - product-controller
+      operationId: getPriceHistory
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int32
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PriceHistoryDto"
+
+
+
+components:
+  schemas:
+
+    CategoryDto:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        name:
+          type: string
+
+    ProductDto:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int32
+        name:
+          type: string
+        price:
+          type: number
+          format: double
+        category:
+          $ref: "#/components/schemas/CategoryDto"
+          nullable: true
+
+    PriceHistoryDto:
+      type: object
+      properties:
+        price:
+          type: number
+          format: double
+        dateFrom:
+          type: string
+          format: date

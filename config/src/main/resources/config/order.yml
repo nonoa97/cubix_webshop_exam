@@ -1,0 +1,23 @@
+server:
+  port: 8083
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8085/eureka/
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/orderservice
+    username: user
+    password: Jelszo123
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+
+hu:
+  webshop:
+    tokenlib:
+      keypaths:
+        public: C:/Users/nonoa/Desktop/webuni-spring-kh-week8-skeleton/webuni-spring-kh-week8-skeleton/microservices/public.pem

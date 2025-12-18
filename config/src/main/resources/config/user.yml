@@ -1,0 +1,25 @@
+server:
+  port: 8084
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8085/eureka/
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/userservice
+    username: user
+    password: Jelszo123
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+
+hu:
+  webshop:
+    tokenlib:
+      keypaths:
+        private: C:/Users/nonoa/Desktop/webuni-spring-kh-week8-skeleton/webuni-spring-kh-week8-skeleton/microservices/private.pem
+        public: C:/Users/nonoa/Desktop/webuni-spring-kh-week8-skeleton/webuni-spring-kh-week8-skeleton/microservices/public.pem
+    fb-app-id: 1528406691538798
